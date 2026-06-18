@@ -96,13 +96,15 @@ static std::pair<std::string, bool> runOne(
     // wait with wall-clock timeout
     int status = 0;
     int elapsed = 0;
+    bool reaped = false;
     while (elapsed < timeLimitMs + 500) {
         pid_t r = waitpid(pid, &status, WNOHANG);
-        if (r == pid) break;
+        if (r == pid) { reaped = true; break; }
         usleep(10000); // 10 ms
         elapsed += 10;
     }
-    if (waitpid(pid, &status, WNOHANG) != pid) {
+    if (!reaped) {
+        // still running past the wall-clock limit — kill and reap exactly once
         kill(pid, SIGKILL);
         waitpid(pid, &status, 0);
         timedOut = true;
