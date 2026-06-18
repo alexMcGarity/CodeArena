@@ -8,6 +8,10 @@ import Profile from './pages/Profile'
 
 const queryClient = new QueryClient()
 
+// Defaults to the deployed admin site so the link works in production without
+// a Vercel env var; override with VITE_ADMIN_URL (e.g. http://localhost:4200) for local dev.
+const ADMIN_URL = import.meta.env.VITE_ADMIN_URL || 'https://codearena-admin.alexmcgarity.dev'
+
 function Nav() {
   const user = useAuthStore((s) => s.user)
   const logout = useAuthStore((s) => s.logout)
@@ -19,6 +23,16 @@ function Nav() {
       <div className="nav-links">
         {user ? (
           <>
+            {user.role === 'admin' && (
+              <a
+                className="nav-link admin-link"
+                href={ADMIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Admin Panel
+              </a>
+            )}
             <Link to="/profile">{user.email}</Link>
             <button
               className="nav-btn"

@@ -111,6 +111,18 @@ button {
   border-color: #64748b;
 }
 
+.nav-links a.admin-link {
+  color: #fbbf24;
+  border: 1px solid #b45309;
+  padding: 4px 12px;
+  border-radius: 6px;
+}
+
+.nav-links a.admin-link:hover {
+  color: #fde68a;
+  border-color: #f59e0b;
+}
+
 /* --- auth pages --- */
 
 .auth-page {

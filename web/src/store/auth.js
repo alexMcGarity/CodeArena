@@ -18,8 +18,8 @@ const useAuthStore = create((set, get) => ({
     }
     const data = await res.json()
     localStorage.setItem('token', data.token)
-    localStorage.setItem('user', JSON.stringify({ id: data.user_id, email: data.email }))
-    set({ token: data.token, user: { id: data.user_id, email: data.email } })
+    localStorage.setItem('user', JSON.stringify({ id: data.user_id, email: data.email, role: data.role }))
+    set({ token: data.token, user: { id: data.user_id, email: data.email, role: data.role } })
   },
 
   login: async (email, password) => {
@@ -34,8 +34,8 @@ const useAuthStore = create((set, get) => ({
     }
     const data = await res.json()
     localStorage.setItem('token', data.token)
-    localStorage.setItem('user', JSON.stringify({ id: data.user_id, email: data.email }))
-    set({ token: data.token, user: { id: data.user_id, email: data.email } })
+    localStorage.setItem('user', JSON.stringify({ id: data.user_id, email: data.email, role: data.role }))
+    set({ token: data.token, user: { id: data.user_id, email: data.email, role: data.role } })
   },
 
   logout: () => {
